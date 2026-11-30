@@ -213,6 +213,40 @@ pipeline {
         }
     }
 
+
+    stage('Verify SSM Access') {
+    steps {
+        withCredentials([
+            string(credentialsId: 'aws-access-key-id', variable: 'AWS_ACCESS_KEY_ID'),
+            string(credentialsId: 'aws-secret-access-key', variable: 'AWS_SECRET_ACCESS_KEY')
+        ]) {
+            powershell '''
+                $env:AWS_DEFAULT_REGION = "ap-south-1"
+
+                aws sts get-caller-identity
+
+                if ($LASTEXITCODE -ne 0) {
+                    throw "AWS identity verification failed"
+                }
+
+                Write-Host "Testing SSM deployment permission..."
+
+                aws ssm send-command `
+                    --instance-ids "i-0e5d8670ae3cb9469" `
+                    --document-name "AWS-RunShellScript" `
+                    --parameters commands="echo Jenkins-SSM-Access-Test" `
+                    --region ap-south-1 `
+                    --query "Command.CommandId" `
+                    --output text
+
+                if ($LASTEXITCODE -ne 0) {
+                    throw "SSM command submission failed"
+                }
+            '''
+        }
+    }
+}
+
     post {
         success {
             echo 'SUCCESS: Frontend and Backend images built, pushed and pulled from AWS ECR!'
