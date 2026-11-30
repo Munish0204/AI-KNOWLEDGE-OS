@@ -4,3 +4,9 @@ Backend/node_modules/
 Backend/.env
 Frontend/node_modules/
 Frontend/dist/
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+terraform.tfvars

@@ -1,2 +1,32 @@
-version: '3.9'
-services: {}
+services:
+  ai-backend-test:
+    build:
+      context: ./Backend
+      dockerfile: Dockerfile
+    container_name: ai-backend-test
+    ports:
+      - "8001:8000"
+    env_file:
+      - ./Backend/.env
+    environment:
+      PORT: 8000
+    restart: unless-stopped
+    networks:
+      - ai-network
+
+  ai-frontend-test:
+    build:
+      context: ./Frontend
+      dockerfile: Dockerfile
+    container_name: ai-frontend-test
+    ports:
+      - "3001:80"
+    depends_on:
+      - ai-backend-test
+    restart: unless-stopped
+    networks:
+      - ai-network
+
+networks:
+  ai-network:
+    driver: bridge
