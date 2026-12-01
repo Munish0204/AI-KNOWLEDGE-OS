@@ -1,0 +1,12 @@
+{
+    "commands":  [
+                     "echo \u0027===== FAILED USER DATA SCRIPT =====\u0027",
+                     "sudo nl -ba /var/lib/cloud/instance/scripts/part-001 || true",
+                     "echo \u0027===== CLOUD INIT ERRORS =====\u0027",
+                     "sudo grep -inE \u0027error|failed|fatal|exit|unable\u0027 /var/log/cloud-init.log | tail -n 60 || true",
+                     "echo \u0027===== APT INSTALL LOG =====\u0027",
+                     "sudo tail -n 80 /var/log/apt/term.log || true",
+                     "echo \u0027===== DOCKER PACKAGE STATUS =====\u0027",
+                     "dpkg -l | grep -E \u0027docker.io|awscli|cron\u0027 || true"
+                 ]
+}

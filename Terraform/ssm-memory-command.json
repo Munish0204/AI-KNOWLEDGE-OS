@@ -1,0 +1,11 @@
+{
+    "commands":  [
+                     "echo IyEvYmluL2Jhc2gKc2V0IC1lCgpBV1NfUkVHSU9OPSJhcC1zb3V0aC0xIgpOQU1FU1BBQ0U9IkFJS25vd2xlZGdlT1MvTWVtb3J5IgoKTUVNT1JZX0RBVEE9JChhd2sgJwovTWVtVG90YWwvIHsgdG90YWw9JDIgfQovTWVtQXZhaWxhYmxlLyB7IGF2YWlsYWJsZT0kMiB9CkVORCB7CiAgICBpZiAodG90YWwgPiAwKSB7CiAgICAgICAgcHJpbnRmICIlLjJmIiwgKCh0b3RhbCAtIGF2YWlsYWJsZSkgLyB0b3RhbCkgKiAxMDAKICAgIH0KfScgL3Byb2MvbWVtaW5mbykKCmF3cyBjbG91ZHdhdGNoIHB1dC1tZXRyaWMtZGF0YSBcCiAgICAtLXJlZ2lvbiAiJEFXU19SRUdJT04iIFwKICAgIC0tbmFtZXNwYWNlICIkTkFNRVNQQUNFIiBcCiAgICAtLW1ldHJpYy1uYW1lIE1lbW9yeVV0aWxpemF0aW9uIFwKICAgIC0tZGltZW5zaW9ucyBFbnZpcm9ubWVudD1BSS1LTk9XTEVER0UtT1MgXAogICAgLS12YWx1ZSAiJE1FTU9SWV9EQVRBIiBcCiAgICAtLXVuaXQgUGVyY2VudA== | base64 -d | sudo tee /usr/local/bin/memory-monitor.sh \u003e /dev/null",
+                     "sudo chmod +x /usr/local/bin/memory-monitor.sh",
+                     "sudo apt-get update -y \u0026\u0026 sudo apt-get install -y awscli cron",
+                     "sudo systemctl enable --now cron",
+                     "echo \u0027* * * * * root /usr/local/bin/memory-monitor.sh \u003e\u003e /var/log/memory-monitor.log 2\u003e\u00261\u0027 | sudo tee /etc/cron.d/ai-memory-monitor",
+                     "sudo chmod 644 /etc/cron.d/ai-memory-monitor",
+                     "sudo /usr/local/bin/memory-monitor.sh"
+                 ]
+}

@@ -1,0 +1,5 @@
+{
+    "commands":  [
+                     "set -e; aws ecr get-login-password --region ap-south-1 | docker login --username AWS --password-stdin 882638355979.dkr.ecr.ap-south-1.amazonaws.com \u003e/dev/null; echo ECR_LOGIN_OK; aws ssm get-parameter --name /ai-knowledge-os/JWT_SECRET --with-decryption --query Parameter.Name --output text \u003e/dev/null; echo JWT_PARAMETER_ACCESS_OK; aws ssm get-parameter --name /ai-knowledge-os/MONGO_URI --with-decryption --query Parameter.Name --output text \u003e/dev/null; echo MONGO_PARAMETER_ACCESS_OK"
+                 ]
+}

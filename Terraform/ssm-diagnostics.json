@@ -1,0 +1,12 @@
+{
+  "commands": [
+    "echo USER DATA FIRST LINES",
+    "sudo head -35 /var/lib/cloud/instance/scripts/part-001 | cat -A",
+    "echo CLOUD INIT ERRORS",
+    "sudo grep -n -i -E 'error|failed|exception|exec format' /var/log/cloud-init.log | tail -40",
+    "echo CLOUD INIT OUTPUT END",
+    "sudo tail -100 /var/log/cloud-init-output.log",
+    "echo SCRIPT FILE DETAILS",
+    "sudo file /var/lib/cloud/instance/scripts/part-001"
+  ]
+}

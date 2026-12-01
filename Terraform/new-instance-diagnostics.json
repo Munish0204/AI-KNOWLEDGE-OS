@@ -1,0 +1,5 @@
+﻿{
+    "Status": "Failed",
+    "Output": "=== PUBLIC IP ===\n13.204.64.152\n=== BACKEND STATUS ===\n=== BACKEND LOGS ===\nsudo: docker: command not found\n",
+    "Errors": "sudo: docker: command not found\nfailed to run commands: exit status 1"
+}

@@ -1,6 +1,11 @@
+
 resource "aws_instance" "this" {
   ami           = var.ami_id
   instance_type = var.instance_type
+
+  vpc_security_group_ids = [
+    var.app_security_group_id
+  ]
 
   tags = {
     Name = var.instance_name

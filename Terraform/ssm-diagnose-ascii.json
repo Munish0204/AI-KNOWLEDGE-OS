@@ -1,0 +1,14 @@
+{
+  "commands": [
+    "echo '=== DOCKER CONTAINERS ==='",
+    "sudo docker ps -a",
+    "echo '=== BACKEND LOGS ==='",
+    "sudo docker logs --tail 80 ai-backend 2>&1 | python3 -c \"import sys; print(sys.stdin.read().encode('ascii','backslashreplace').decode('ascii'))\"",
+    "echo '=== BACKEND LOCAL RESPONSE ==='",
+    "curl -i --max-time 10 http://127.0.0.1:8000/ 2>&1 | python3 -c \"import sys; print(sys.stdin.read().encode('ascii','backslashreplace').decode('ascii'))\"",
+    "echo '=== PORT 8000 ==='",
+    "sudo ss -lntp | grep 8000 || true",
+    "echo '=== CLOUD-INIT LOG ==='",
+    "sudo tail -n 80 /var/log/cloud-init-output.log 2>&1 | python3 -c \"import sys; print(sys.stdin.read().encode('ascii','backslashreplace').decode('ascii'))\""
+  ]
+}

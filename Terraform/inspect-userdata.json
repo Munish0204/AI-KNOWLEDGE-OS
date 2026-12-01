@@ -1,0 +1,14 @@
+{
+  "commands": [
+    "echo '=== CLOUD INIT STATUS ==='",
+    "sudo cloud-init status --long || true",
+    "echo '=== USER DATA EXECUTION LOG ==='",
+    "sudo tail -n 120 /var/log/cloud-init-output.log 2>&1",
+    "echo '=== CLOUD INIT ERRORS ==='",
+    "sudo grep -inE 'error|failed|fatal|docker' /var/log/cloud-init.log | tail -n 60 || true",
+    "echo '=== DOCKER PACKAGE STATUS ==='",
+    "dpkg -l docker.io 2>/dev/null || true",
+    "echo '=== DOCKER SERVICE STATUS ==='",
+    "sudo systemctl status docker --no-pager 2>&1 || true"
+  ]
+}

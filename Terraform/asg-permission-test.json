@@ -1,0 +1,8 @@
+{
+    "commands":  [
+                     "aws sts get-caller-identity",
+                     "aws ecr get-login-password --region ap-south-1 | docker login --username AWS --password-stdin 882638355979.dkr.ecr.ap-south-1.amazonaws.com",
+                     "aws ssm get-parameter --name /ai-knowledge-os/JWT_SECRET --with-decryption --query Parameter.Name --output text",
+                     "aws ssm get-parameter --name /ai-knowledge-os/MONGO_URI --with-decryption --query Parameter.Name --output text"
+                 ]
+}

@@ -1,0 +1,10 @@
+{
+  "commands": [
+    "echo '=== PUBLIC IP ==='",
+    "curl -4 -s --max-time 10 https://checkip.amazonaws.com",
+    "echo '=== BACKEND STATUS ==='",
+    "sudo docker ps -a",
+    "echo '=== BACKEND LOGS ==='",
+    "sudo docker logs --tail 20 ai-backend 2>&1"
+  ]
+}

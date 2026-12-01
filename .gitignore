@@ -4,9 +4,25 @@ Backend/node_modules/
 Backend/.env
 Frontend/node_modules/
 Frontend/dist/
+
+# Terraform state and cache
 .terraform/
 *.tfstate
 *.tfstate.*
 *.tfplan
 crash.log
-terraform.tfvars
+crash.*.log
+
+# Secrets and credentials
+.env
+.env.*
+*.tfvars
+!terraform.tfvars.example
+.aws/
+credentials
+
+# Local overrides
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
