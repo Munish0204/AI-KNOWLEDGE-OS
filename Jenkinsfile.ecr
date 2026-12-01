@@ -239,7 +239,7 @@ pipeline {
                         Write-Host "Testing SSM deployment permission..."
 
                         $commandId = aws ssm send-command `
-                            --instance-ids "i-0e5d8670ae3cb946" `
+                            --instance-ids "i-0e5d8670ae3cb9469" `
                             --document-name "AWS-RunShellScript" `
                             --parameters 'commands=["echo Jenkins-SSM-Access-Test"]' `
                             --region ap-south-1 `
