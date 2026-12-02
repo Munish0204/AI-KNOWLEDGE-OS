@@ -1,3 +1,9 @@
+locals {
+  ecr_registry = "${data.aws_caller_identity.current.account_id}.dkr.ecr.${var.aws_region}.amazonaws.com"
+
+  backend_image  = "${local.ecr_registry}/ai-knowledge-backend:${var.image_tag}"
+  frontend_image = "${local.ecr_registry}/ai-knowledge-frontend:${var.image_tag}"
+}
 
 module "ec2" {
   source = "./modules/ec2"
@@ -6,36 +12,38 @@ module "ec2" {
   instance_type         = var.instance_type
   instance_name         = "Terraform-Learning-EC2"
   app_security_group_id = module.security_groups.app_security_group_id
-}
-
-module "ecr" {
-  source = "./modules/ecr"
+  subnet_id             = var.old_public_subnet_ids[0]
 }
 
 module "ec2_second" {
   source = "./modules/ec2_second"
 
   app_security_group_id = module.security_groups.app_security_group_id
+  subnet_id             = var.old_public_subnet_ids[1]
+}
+
+module "vpc" {
+  source = "./modules/vpc"
 }
 
 module "security_groups" {
   source = "./modules/security_groups"
 
-  vpc_id = "vpc-0a97f92a152aa6c9c"
+  vpc_id = var.old_vpc_id
 }
 
+module "ecr" {
+  source = "./modules/ecr"
+}
 
 module "alb" {
   source = "./modules/alb"
 
   alb_security_group_id = module.security_groups.alb_security_group_id
 
-  public_subnet_ids = [
-    "subnet-0b499699c3c675b6e",
-    "subnet-0bdda96c58271ef78"
-  ]
+  public_subnet_ids = var.old_public_subnet_ids
 
-  vpc_id = "vpc-0a97f92a152aa6c9c"
+  vpc_id = var.old_vpc_id
 
   frontend_instance_ids = [
     module.ec2.instance_id,
@@ -48,25 +56,19 @@ module "alb" {
   ]
 }
 
-
-
-# Task 7 - Auto Scaling Launch Template
 module "asg" {
   source = "./modules/asg"
 
-  ami_id                = data.aws_ami.ubuntu.id
+  ami_id                = var.ami_id
   app_security_group_id = module.security_groups.app_security_group_id
 
-  aws_region     = "ap-south-1"
+  aws_region     = var.aws_region
   aws_account_id = data.aws_caller_identity.current.account_id
 
-  backend_image  = "882638355979.dkr.ecr.ap-south-1.amazonaws.com/ai-knowledge-backend:compose-test-20261130"
-  frontend_image = "882638355979.dkr.ecr.ap-south-1.amazonaws.com/ai-knowledge-frontend:compose-test-20261130"
+  backend_image  = local.backend_image
+  frontend_image = local.frontend_image
 
-  subnet_ids = [
-    "subnet-0b499699c3c675b6e",
-    "subnet-0bdda96c58271ef78"
-  ]
+  subnet_ids = var.old_public_subnet_ids
 
   frontend_target_group_arn = module.alb.frontend_target_group_arn
   backend_target_group_arn  = module.alb.backend_target_group_arn

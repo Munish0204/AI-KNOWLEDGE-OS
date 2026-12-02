@@ -62,7 +62,10 @@ resource "aws_lb_target_group" "backend" {
 
 # Register both EC2 instances in Frontend Target Group
 resource "aws_lb_target_group_attachment" "frontend" {
-  for_each = toset(var.frontend_instance_ids)
+  for_each = {
+    "i-0e5d8670ae3cb9469" = var.frontend_instance_ids[0]
+    secondary             = var.frontend_instance_ids[1]
+  }
 
   target_group_arn = aws_lb_target_group.frontend.arn
   target_id        = each.value
@@ -71,7 +74,10 @@ resource "aws_lb_target_group_attachment" "frontend" {
 
 # Register both EC2 instances in Backend Target Group
 resource "aws_lb_target_group_attachment" "backend" {
-  for_each = toset(var.backend_instance_ids)
+  for_each = {
+    "i-0e5d8670ae3cb9469" = var.backend_instance_ids[0]
+    secondary             = var.backend_instance_ids[1]
+  }
 
   target_group_arn = aws_lb_target_group.backend.arn
   target_id        = each.value

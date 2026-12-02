@@ -2,7 +2,7 @@
 resource "aws_instance" "this" {
   ami           = "ami-0307c6c34fef17219"
   instance_type = "t3.micro"
-  subnet_id     = "subnet-0bdda96c58271ef78"
+  subnet_id     = var.subnet_id
 
   vpc_security_group_ids = [
     var.app_security_group_id
