@@ -1,0 +1,12 @@
+{
+  "commands": [
+    "echo '=== CONTAINER STATUS ==='",
+    "sudo docker inspect --format 'Status={{.State.Status}} Restarts={{.RestartCount}}' ai-backend",
+    "echo '=== BACKEND LOGS ==='",
+    "sudo docker logs --tail 30 ai-backend 2>&1 | tr -cd '\\11\\12\\15\\40-\\176'",
+    "echo",
+    "echo '=== HTTP RESPONSE ==='",
+    "curl -sS -i --max-time 10 http://127.0.0.1:8000/ 2>&1 | tr -cd '\\11\\12\\15\\40-\\176'",
+    "echo"
+  ]
+}

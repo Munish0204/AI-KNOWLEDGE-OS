@@ -1,0 +1,7 @@
+{
+  "commands": [
+    "sudo docker ps -a",
+    "sudo docker inspect ai-backend --format 'RestartCount={{.RestartCount}} Status={{.State.Status}}'",
+    "sudo docker logs --tail 30 ai-backend 2>&1 | LC_ALL=C tr -cd '\\11\\12\\15\\40-\\176'"
+  ]
+}

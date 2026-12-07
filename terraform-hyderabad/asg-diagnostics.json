@@ -1,0 +1,14 @@
+{
+    "commands":  [
+                     "echo \u0027===== CLOUD INIT STATUS =====\u0027",
+                     "sudo cloud-init status --long || true",
+                     "echo \u0027===== USER DATA LOG =====\u0027",
+                     "sudo tail -n 100 /var/log/cloud-init-output.log || true",
+                     "echo \u0027===== DOCKER CONTAINERS =====\u0027",
+                     "sudo docker ps -a || true",
+                     "echo \u0027===== BACKEND LOGS =====\u0027",
+                     "sudo docker logs --tail 40 ai-backend 2\u003e\u00261 || true",
+                     "echo \u0027===== FRONTEND LOGS =====\u0027",
+                     "sudo docker logs --tail 40 ai-frontend 2\u003e\u00261 || true"
+                 ]
+}

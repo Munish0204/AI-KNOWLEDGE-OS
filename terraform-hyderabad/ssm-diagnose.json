@@ -1,0 +1,8 @@
+{
+  "commands": [
+    "sudo docker ps -a",
+    "sudo docker logs --tail 80 ai-backend 2>&1",
+    "curl -i --max-time 10 http://127.0.0.1:8000/ || true",
+    "sudo ss -lntp | grep 8000 || true"
+  ]
+}

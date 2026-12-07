@@ -1,0 +1,5 @@
+{
+    "commands":  [
+                     "echo SSM_CONNECTION_OK"
+                 ]
+}

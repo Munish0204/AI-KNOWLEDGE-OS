@@ -26,3 +26,30 @@ override.tf
 override.tf.json
 *_override.tf
 *_override.tf.json
+
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Node
+node_modules/
+dist/
+build/
+
+# Terraform sensitive/generated files
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+*.tfplan
+*.plan
+
+# Deployment data
+userdata-base64*
+ssm-commands.json
+
+# Logs
+*.log

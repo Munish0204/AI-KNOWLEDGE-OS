@@ -23,8 +23,8 @@ resource "aws_iam_role_policy" "ecr_pull" {
         ]
 
         Resource = [
-          "arn:aws:ecr:ap-south-1:882638355979:repository/ai-knowledge-backend",
-          "arn:aws:ecr:ap-south-1:882638355979:repository/ai-knowledge-frontend"
+          "arn:aws:ecr:ap-south-2:882638355979:repository/ai-knowledge-backend",
+          "arn:aws:ecr:ap-south-2:882638355979:repository/ai-knowledge-frontend"
         ]
       }
     ]

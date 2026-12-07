@@ -1,0 +1,6 @@
+{
+  "commands": [
+    "echo '=== EC2 OUTBOUND PUBLIC IP ==='",
+    "curl -4 -s --max-time 10 https://checkip.amazonaws.com"
+  ]
+}
