@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: break-memory-test
+  namespace: ai-knowledge-os
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: break-memory-test
+  template:
+    metadata:
+      labels:
+        app: break-memory-test
+    spec:
+      containers:
+        - name: memory-test
+          image: busybox:1.36
+          imagePullPolicy: IfNotPresent
+          command:
+            - sh
+            - -c
+            - "awk 'BEGIN { for (i=0; i<2000000; i++) a[i]=sprintf(\"%100s\", \"x\"); while (1) sleep 1 }'"
+          resources:
+            requests:
+              memory: "64Mi"
+            limits:
+              memory: "512Mi"

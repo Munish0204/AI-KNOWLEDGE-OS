@@ -53,3 +53,34 @@ ssm-commands.json
 
 # Logs
 *.log
+
+
+# Kubernetes local credentials and secrets
+**/kubeconfig
+**/kubeconfig-*
+**/.kube/
+**/.env
+**/.env.*
+!**/.env.example
+**/*secret-values*.yaml
+**/*secret-values*.yml
+
+# Kubernetes temporary files
+**/*.log
+**/*.tmp
+**/*.bak
+
+# Kubernetes local backups and generated archives
+/Kubernetes/backup-task4/
+/Kubernetes/*.zip
+
+
+
+# Kubernetes Docker image archives
+/Kubernetes/*.tar
+
+# Kubernetes backup files
+/Kubernetes/backup-task4/
+
+# Kubernetes ZIP submissions
+/Kubernetes/*.zip

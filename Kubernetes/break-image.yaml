@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: break-image-test
+  namespace: ai-knowledge-os
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: break-image-test
+  template:
+    metadata:
+      labels:
+        app: break-image-test
+    spec:
+      containers:
+        - name: backend
+          image: ai-knowledge-os-backend:v2
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef:
+                name: ai-knowledge-os-backend-config
+            - secretRef:
+                name: ai-knowledge-os-backend-secret
+          ports:
+            - containerPort: 8000
